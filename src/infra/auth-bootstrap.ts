@@ -17,6 +17,8 @@ let eventsRegistered = false;
 function syncAuthenticatedUser(): void {
   const token = KeycloakInstance.tokenParsed;
 
+  console.log('Syncing authenticated user:', token);
+
   if (!token?.sub) {
     useAuthStore.getState().setUnauthenticated();
     return;
